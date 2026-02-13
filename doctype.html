@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>FX Emotion Journal — Download ZIP</title>
+  <meta name="description" content="Creates a ZIP file containing index.html (your FX Emotion Journal) directly in the browser." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0c1014;
+      --bg2:#0a0d10;
+      --paper: rgba(255,255,255,.06);
+      --paper2: rgba(255,255,255,.085);
+      --ink: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --dim: rgba(255,255,255,.55);
+      --stroke: rgba(255,255,255,.12);
+      --stroke2: rgba(255,255,255,.18);
+      --accent:#d7b56d;
+      --accent2:#7cd4b2;
+      --shadow: 0 24px 80px rgba(0,0,0,.45);
+      --radius: 22px;
+      --ease: cubic-bezier(.2,.8,.2,1);
+      --max: 980px;
+      --h1: clamp(2rem, 3vw + 1rem, 3.2rem);
+      --p: clamp(1rem, .3vw + .95rem, 1.12rem);
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f6f3ee; --bg2:#efe9df;
+        --paper: rgba(255,255,255,.86);
+        --paper2: rgba(255,255,255,.92);
+        --ink: rgba(16,18,22,.92);
+        --muted: rgba(16,18,22,.70);
+        --dim: rgba(16,18,22,.55);
+        --stroke: rgba(16,18,22,.12);
+        --stroke2: rgba(16,18,22,.18);
+        --shadow: 0 24px 70px rgba(20,18,14,.12);
+      }
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1000px 650px at 18% 12%, rgba(215,181,109,.20), transparent 55%),
+        radial-gradient(900px 650px at 82% 22%, rgba(124,212,178,.16), transparent 52%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 26px;
+    }
+    .wrap{ width:min(var(--max), 100%); }
+    .panel{
+      border-radius: var(--radius);
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    @media (prefers-color-scheme: light){
+      .panel{ background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.74)); }
+    }
+    header{
+      padding: 18px 18px 12px;
+      border-bottom: 1px solid var(--stroke);
+      background:
+        radial-gradient(420px 180px at 18% 0%, rgba(215,181,109,.16), transparent 70%),
+        radial-gradient(420px 220px at 100% 15%, rgba(124,212,178,.12), transparent 70%);
+    }
+    h1{
+      font-family: Fraunces, serif;
+      letter-spacing:-0.04em;
+      font-size: var(--h1);
+      line-height: .98;
+      margin:0 0 10px;
+    }
+    p{ margin:0; color: var(--muted); font-size: var(--p); line-height:1.55; }
+    main{ padding: 16px 18px 18px; }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    label{
+      display:block;
+      font-size:.92rem;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    textarea{
+      width:100%;
+      min-height: 220px;
+      resize: vertical;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.18);
+      color: var(--ink);
+      outline: none;
+      font-size: .95rem;
+      line-height: 1.5;
+      transition: box-shadow .18s var(--ease), border-color .18s var(--ease);
+    }
+    @media (prefers-color-scheme: light){
+      textarea{ background: rgba(255,255,255,.86); }
+    }
+    textarea:focus{
+      border-color: rgba(215,181,109,.55);
+      box-shadow: 0 0 0 6px rgba(215,181,109,.12);
+    }
+
+    .row{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items:center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+    .btns{ display:flex; gap: 10px; flex-wrap: wrap; }
+    button{
+      border: 1px solid var(--stroke2);
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+      color: var(--ink);
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: .01em;
+      transition: transform .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease);
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      user-select:none;
+    }
+    button:hover{
+      transform: translateY(-1px);
+      border-color: rgba(215,181,109,.35);
+      background: linear-gradient(180deg, rgba(215,181,109,.16), rgba(255,255,255,.06));
+    }
+    button:active{ transform: translateY(0) scale(.99); }
+    button.primary{
+      border-color: rgba(215,181,109,.38);
+      background:
+        radial-gradient(140px 80px at 20% 20%, rgba(215,181,109,.35), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
+    }
+
+    .note{
+      margin-top: 10px;
+      color: var(--dim);
+      font-size: .92rem;
+      line-height: 1.45;
+    }
+    .pill{
+      display:inline-flex;
+      gap: 8px;
+      align-items:center;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size: .92rem;
+      white-space: nowrap;
+    }
+    .dot{ width:9px; height:9px; border-radius:999px; background: var(--accent2); box-shadow: 0 0 0 4px rgba(124,212,178,.14); }
+    svg{ width: 16px; height: 16px; opacity:.9; }
+    footer{
+      padding: 14px 18px 18px;
+      border-top: 1px solid var(--stroke);
+      color: var(--dim);
+      font-size: .92rem;
+      display:flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(255,255,255,.02);
+    }
+    code{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size:.9rem;
+      padding:.1rem .35rem;
+      border-radius: 10px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <header>
+        <h1>Make a ZIP in your browser</h1>
+        <p>
+          Paste your <code>index.html</code> content below, then click <strong>Download ZIP</strong>.
+          This page will generate a real <code>.zip</code> file (no installs).
+        </p>
+      </header>
+
+      <main>
+        <div class="grid">
+          <div>
+            <label for="htmlInput">HTML content for <code>index.html</code></label>
+            <textarea id="htmlInput" spellcheck="false" placeholder="Paste the full HTML here..."></textarea>
+          </div>
+
+          <div class="row">
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <span class="pill"><span class="dot" aria-hidden="true"></span>Creates: <strong>fx-emotion-journal.zip</strong></span>
+              <span class="pill"><span class="dot" aria-hidden="true"></span>Inside: <strong>index.html</strong></span>
+            </div>
+            <div class="btns">
+              <button id="loadDemo" type="button" title="Load the FX Emotion Journal HTML into the textbox">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="2"/>
+                  <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Load journal HTML
+              </button>
+              <button class="primary" id="downloadZip" type="button">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3v10m0 0 4-4m-4 4-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Download ZIP
+              </button>
+            </div>
+          </div>
+
+          <p class="note">
+            If you want, you can upload the resulting ZIP to GitHub and use GitHub Pages.
+            (Your journal stores data locally per device/browser.)
+          </p>
+        </div>
+      </main>
+
+      <footer>
+        <div>Runs fully offline. No external JS libraries.</div>
+        <div>ZIP spec: minimal “store” mode (no compression) for maximum compatibility.</div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // A tiny ZIP writer (STORE method, no compression) + CRC32
+    // Creates a valid .zip containing one file: index.html
+    // No dependencies.
+
+    const $ = (s) => document.querySelector(s);
+
+    // --- CRC32 ---
+    const CRC_TABLE = (() => {
+      const table = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        table[i] = c >>> 0;
+      }
+      return table;
+    })();
+
+    function crc32(bytes) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function u16(n){ return [n & 255, (n >>> 8) & 255]; }
+    function u32(n){ return [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, (n >>> 24) & 255]; }
+
+    function dosDateTime(d=new Date()){
+      // DOS time: bits: h(5), m(6), s/2(5)
+      // DOS date: bits: (year-1980)(7), month(4), day(5)
+      const year = Math.max(1980, d.getFullYear());
+      const month = d.getMonth() + 1;
+      const day = d.getDate();
+      const hours = d.getHours();
+      const mins = d.getMinutes();
+      const secs = Math.floor(d.getSeconds()/2);
+
+      const time = (hours << 11) | (mins << 5) | secs;
+      const date = ((year - 1980) << 9) | (month << 5) | day;
+      return { time, date };
+    }
+
+    function strToUtf8Bytes(str){
+      return new TextEncoder().encode(str);
+    }
+
+    function makeZipSingleFile(filename, fileBytes){
+      const {time, date} = dosDateTime(new Date());
+      const crc = crc32(fileBytes);
+      const compSize = fileBytes.length;
+      const uncompSize = fileBytes.length;
+
+      const nameBytes = strToUtf8Bytes(filename);
+
+      // Local file header
+      // signature 0x04034b50
+      // ver needed 20, flags 0, method 0 (store)
+      // mod time/date, crc, comp size, uncomp size, name len, extra len
+      const localHeader = [
+        ...u32(0x04034b50),
+        ...u16(20),
+        ...u16(0),
+        ...u16(0),
+        ...u16(time),
+        ...u16(date),
+        ...u32(crc),
+        ...u32(compSize),
+        ...u32(uncompSize),
+        ...u16(nameBytes.length),
+        ...u16(0),
+        ...nameBytes
+      ];
+
+      const localOffset = 0;
+      const fileRecord = new Uint8Array(localHeader.length + fileBytes.length);
+      fileRecord.set(localHeader, 0);
+      fileRecord.set(fileBytes, localHeader.length);
+
+      const centralDirOffset = fileRecord.length;
+
+      // Central directory file header
+      // signature 0x02014b50
+      // ver made by 20, ver needed 20, flags 0, method 0
+      // time/date, crc, sizes, name len, extra len, comment len
+      // disk start, int attrs, ext attrs, local header offset
+      const centralHeader = [
+        ...u32(0x02014b50),
+        ...u16(20),
+        ...u16(20),
+        ...u16(0),
+        ...u16(0),
+        ...u16(time),
+        ...u16(date),
+        ...u32(crc),
+        ...u32(compSize),
+        ...u32(uncompSize),
+        ...u16(nameBytes.length),
+        ...u16(0),
+        ...u16(0),
+        ...u16(0),
+        ...u16(0),
+        ...u32(0),
+        ...u32(localOffset),
+        ...nameBytes
+      ];
+      const centralDir = new Uint8Array(centralHeader.length);
+      centralDir.set(centralHeader, 0);
+
+      const endOfCentralDirOffset = centralDirOffset + centralDir.length;
+
+      // End of central directory record
+      // signature 0x06054b50
+      // disk no, start disk, entries on disk, total entries, cd size, cd offset, comment len
+      const eocd = new Uint8Array([
+        ...u32(0x06054b50),
+        ...u16(0),
+        ...u16(0),
+        ...u16(1),
+        ...u16(1),
+        ...u32(centralDir.length),
+        ...u32(centralDirOffset),
+        ...u16(0)
+      ]);
+
+      const zipBytes = new Uint8Array(fileRecord.length + centralDir.length + eocd.length);
+      zipBytes.set(fileRecord, 0);
+      zipBytes.set(centralDir, fileRecord.length);
+      zipBytes.set(eocd, fileRecord.length + centralDir.length);
+
+      return zipBytes;
+    }
+
+    function downloadBytes(bytes, filename, mime="application/zip"){
+      const blob = new Blob([bytes], {type: mime});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // ---- Your FX Emotion Journal HTML (from earlier message) ----
+    // Note: This is the complete standalone app. It will be written as index.html inside the zip.
+    const JOURNAL_HTML = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark">
+  <title>FX Emotion Journal — Trade Psychology Logger</title>
+  <meta name="description" content="A digital forex trading emotion journal to log what you feel, what you traded, and why—built for clarity, discipline, and review." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0c1014;
+      --bg2: #0a0d10;
+      --paper: rgba(255,255,255,.06);
+      --paper2: rgba(255,255,255,.085);
+      --ink: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --dim: rgba(255,255,255,.52);
+      --stroke: rgba(255,255,255,.10);
+      --stroke2: rgba(255,255,255,.14);
+      --accent: #d7b56d;
+      --accent2: #7cd4b2;
+      --danger: #ff5b6e;
+      --ok: #6fe3b1;
+      --shadow: 0 24px 80px rgba(0,0,0,.45);
+      --shadow2: 0 10px 30px rgba(0,0,0,.35);
+      --radius-lg: 26px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --max: 1200px;
+      --h1: clamp(2.05rem, 2.8vw + 1.1rem, 4.1rem);
+      --h2: clamp(1.2rem, 1.1vw + 1rem, 1.7rem);
+      --p:  clamp(1rem, .25vw + .95rem, 1.1rem);
+      --small: .92rem;
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+    @media (prefers-color-scheme: light) {
+      :root{
+        --bg: #f6f3ee;
+        --bg2:#efe9df;
+        --paper: rgba(255,255,255,.85);
+        --paper2: rgba(255,255,255,.92);
+        --ink: rgba(18,20,24,.92);
+        --muted: rgba(18,20,24,.70);
+        --dim: rgba(18,20,24,.55);
+        --stroke: rgba(18,20,24,.10);
+        --stroke2: rgba(18,20,24,.14);
+        --shadow: 0 24px 70px rgba(20,18,14,.12);
+        --shadow2: 0 10px 25px rgba(20,18,14,.10);
+      }
+    }
+    *{ box-sizing: border-box; }
+    html, body{ height: 100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1000px 650px at 18% 12%, rgba(215,181,109,.20), transparent 55%),
+        radial-gradient(900px 650px at 82% 22%, rgba(124,212,178,.16), transparent 52%),
+        radial-gradient(800px 700px at 55% 95%, rgba(255,91,110,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      overflow-x: hidden;
+    }
+    .texture{
+      position: fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.55;
+      mix-blend-mode: overlay;
+      background:
+        linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(75% 65% at 50% 30%, black 55%, transparent 100%);
+    }
+    .wrap{ width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    header{
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(10,13,16,.75), rgba(10,13,16,.35));
+      border-bottom: 1px solid var(--stroke);
+    }
+    @media (prefers-color-scheme: light){
+      header{ background: linear-gradient(180deg, rgba(246,243,238,.88), rgba(246,243,238,.55)); }
+    }
+    .topbar{ display:flex; align-items:center; justify-content: space-between; gap: 14px; padding: 14px 0; }
+    .brand{ display:flex; align-items:center; gap: 12px; min-width: 220px; }
+    .mark{
+      width: 38px; height: 38px; border-radius: 14px;
+      border: 1px solid var(--stroke2);
+      background:
+        radial-gradient(14px 14px at 30% 30%, rgba(215,181,109,.55), transparent 60%),
+        radial-gradient(16px 16px at 70% 55%, rgba(124,212,178,.50), transparent 62%),
+        linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+      box-shadow: var(--shadow2);
+      position: relative; overflow: hidden;
+    }
+    .mark::after{
+      content:""; position:absolute; inset:-40%;
+      background: conic-gradient(from 180deg, rgba(215,181,109,.0), rgba(215,181,109,.25), rgba(124,212,178,.18), rgba(215,181,109,.0));
+      transform: rotate(25deg); opacity:.8;
+    }
+    .brand h1{ font-family: Fraunces, serif; letter-spacing: -0.02em; font-size: 1.05rem; margin: 0; line-height: 1.05; }
+    .brand p{ margin: 2px 0 0; color: var(--dim); font-size: .88rem; }
+    .actions{ display:flex; align-items:center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .chip{
+      display:flex; align-items:center; gap: 10px;
+      padding: 10px 12px; border-radius: 999px;
+      border: 1px solid var(--stroke); background: rgba(255,255,255,.05);
+    }
+    @media (prefers-color-scheme: light){ .chip{ background: rgba(255,255,255,.75); } }
+    .chip strong{ font-weight: 600; letter-spacing: .02em; font-size: .92rem; }
+    .chip span{ color: var(--muted); font-size: .92rem; }
+    .btn{
+      border: 1px solid var(--stroke2);
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.06));
+      color: var(--ink);
+      padding: 10px 12px; border-radius: 999px;
+      cursor: pointer; font-weight: 600; letter-spacing: .01em;
+      transition: transform .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease);
+      box-shadow: 0 10px 30px rgba(0,0,0,.18);
+      display:inline-flex; align-items:center; gap: 10px;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); border-color: rgba(215,181,109,.35); background: linear-gradient(180deg, rgba(215,181,109,.16), rgba(255,255,255,.06)); }
+    .btn:active{ transform: translateY(0px) scale(.99); }
+    .btn.primary{
+      border-color: rgba(215,181,109,.35);
+      background: radial-gradient(120px 80px at 20% 20%, rgba(215,181,109,.35), transparent 60%), linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
+    }
+    .btn svg{ width: 16px; height: 16px; opacity: .9; }
+    .hero{ padding: clamp(26px, 4vw, 46px) 0 18px; }
+    .heroGrid{ display:grid; grid-template-columns: 1.1fr .9fr; gap: clamp(16px, 2.6vw, 28px); align-items: end; }
+    @media (max-width: 980px){ .heroGrid{ grid-template-columns: 1fr; } }
+    .headline{
+      padding: clamp(18px, 2.6vw, 26px);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      box-shadow: var(--shadow);
+      position: relative; overflow:hidden;
+    }
+    @media (prefers-color-scheme: light){
+      .headline{ background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.72)); }
+    }
+    .headline::before{
+      content:""; position:absolute; inset:-1px;
+      background:
+        radial-gradient(500px 260px at 18% 0%, rgba(215,181,109,.24), transparent 60%),
+        radial-gradient(520px 320px at 100% 40%, rgba(124,212,178,.20), transparent 60%);
+      opacity:.9; pointer-events:none;
+    }
+    .headline > *{ position: relative; }
+    .headline h2{
+      font-family: Fraunces, serif;
+      font-size: var(--h1);
+      line-height: .98;
+      margin: 0 0 12px;
+      letter-spacing: -0.04em;
+    }
+    .headline p{ margin: 0; max-width: 62ch; font-size: var(--p); color: var(--muted); line-height: 1.55; }
+    main{ padding: 12px 0 58px; }
+    .layout{ display:grid; grid-template-columns: 1.05fr .95fr; gap: clamp(16px, 2.6vw, 28px); align-items:start; }
+    @media (max-width: 980px){ .layout{ grid-template-columns: 1fr; } }
+    section.panel{
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--stroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+      overflow:hidden;
+    }
+    @media (prefers-color-scheme: light){
+      section.panel{ background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.78)); }
+    }
+    .panelHead{
+      padding: 18px 18px 12px;
+      display:flex; align-items: baseline; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid var(--stroke);
+      background:
+        radial-gradient(320px 140px at 18% 0%, rgba(215,181,109,.14), transparent 70%),
+        radial-gradient(320px 160px at 100% 15%, rgba(124,212,178,.12), transparent 70%);
+    }
+    .panelHead h3{ margin:0; font-family: Fraunces, serif; letter-spacing: -0.02em; font-size: 1.28rem; }
+    .panelHead .sub{ margin:0; color: var(--dim); font-size: .92rem; }
+    .panelBody{ padding: 16px 18px 18px; }
+    .grid2{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 620px){ .grid2{ grid-template-columns: 1fr; } }
+    label{ display:block; font-size: .9rem; color: var(--muted); margin: 0 0 8px; }
+    .field{ display:flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    input[type="text"], input[type="datetime-local"], textarea, select{
+      width:100%; padding: 12px 12px; border-radius: 14px;
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.18);
+      color: var(--ink);
+      outline: none;
+      transition: border-color .18s var(--ease), box-shadow .18s var(--ease);
+      font-size: 1rem;
+    }
+    @media (prefers-color-scheme: light){ input[type="text"], input[type="datetime-local"], textarea, select{ background: rgba(255,255,255,.85);} }
+    textarea{ min-height: 110px; resize: vertical; line-height: 1.5; }
+    input:focus, textarea:focus, select:focus{ border-color: rgba(215,181,109,.55); box-shadow: 0 0 0 6px rgba(215,181,109,.12); }
+    .emotions{ display:flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .tag{
+      position: relative; display:inline-flex; align-items:center; gap: 10px;
+      padding: 10px 12px; border-radius: 999px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      cursor:pointer; user-select:none;
+      transition: transform .18s var(--ease), border-color .18s var(--ease), background .18s var(--ease);
+      font-size: .95rem; color: var(--muted);
+    }
+    .tag:hover{ transform: translateY(-1px); border-color: rgba(124,212,178,.35); }
+    .tag input{ position:absolute; opacity:0; pointer-events:none; }
+    .tag .sw{ width: 10px; height: 10px; border-radius: 999px; background: rgba(255,255,255,.22); box-shadow: 0 0 0 4px rgba(255,255,255,.06) inset; }
+    .tag.is-on{
+      color: var(--ink);
+      border-color: rgba(215,181,109,.55);
+      background: radial-gradient(160px 70px at 30% 10%, rgba(215,181,109,.18), transparent 60%), rgba(255,255,255,.05);
+    }
+    .rangeWrap{ display:grid; grid-template-columns: 1fr auto; gap: 12px; align-items:center; }
+    input[type="range"]{ width:100%; accent-color: var(--accent); }
+    .meter{
+      font-variant-numeric: tabular-nums;
+      padding: 8px 10px; border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      min-width: 92px; text-align:center; font-size: .95rem;
+    }
+    .formActions{ display:flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .hint{ margin-top: 10px; color: var(--dim); font-size: .92rem; line-height: 1.45; }
+    .entries{ display:flex; flex-direction: column; gap: 12px; }
+    .empty{
+      padding: 14px;
+      border: 1px dashed var(--stroke2);
+      border-radius: var(--radius-md);
+      color: var(--dim);
+      line-height: 1.55;
+      background: rgba(255,255,255,.03);
+    }
+    footer{ padding: 18px 0 30px; color: var(--dim); font-size: .92rem; }
+  </style>
+</head>
+<body>
+  <div class="texture" aria-hidden="true"></div>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div>
+          <h1>FX Emotion Journal</h1>
+          <p>Log the feeling. Name the trigger. Trade on purpose.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <div class="chip"><strong id="entryCount">0</strong><span>entries saved</span></div>
+        <button class="btn primary" id="exportBtn" type="button">Export</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="layout">
+      <section class="panel" aria-labelledby="formTitle">
+        <div class="panelHead">
+          <div>
+            <h3 id="formTitle">New Entry</h3>
+            <p class="sub">Capture the moment before it disappears.</p>
+          </div>
+          <p class="sub">Autosave: on</p>
+        </div>
+        <div class="panelBody">
+          <form id="journalForm">
+            <div class="grid2">
+              <div class="field">
+                <label for="datetime">Date & time</label>
+                <input id="datetime" type="datetime-local" required />
+              </div>
+              <div class="field">
+                <label for="pair">Currency pair</label>
+                <input id="pair" type="text" placeholder="e.g., EURUSD, GBPJPY, XAUUSD" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Emotions (click to select)</label>
+              <div class="emotions" id="emotionTags">
+                <label class="tag"><span class="sw"></span>Confident<input type="checkbox" value="Confident"></label>
+                <label class="tag"><span class="sw"></span>Anxious<input type="checkbox" value="Anxious"></label>
+                <label class="tag"><span class="sw"></span>FOMO<input type="checkbox" value="FOMO"></label>
+                <label class="tag"><span class="sw"></span>Frustrated<input type="checkbox" value="Frustrated"></label>
+                <label class="tag"><span class="sw"></span>Calm<input type="checkbox" value="Calm"></label>
+                <label class="tag"><span class="sw"></span>Fearful<input type="checkbox" value="Fearful"></label>
+              </div>
+            </div>
+
+            <div class="grid2">
+              <div class="field">
+                <label for="intensity">Intensity (0–10)</label>
+                <div class="rangeWrap">
+                  <input id="intensity" type="range" min="0" max="10" value="5" />
+                  <div class="meter"><span id="intensityVal">5</span>/10</div>
+                </div>
+              </div>
+              <div class="field">
+                <label for="action">Action</label>
+                <select id="action">
+                  <option>Waiting / observing</option>
+                  <option>Planning entry</option>
+                  <option>Entered trade</option>
+                  <option>Managing trade</option>
+                  <option>Exited trade</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="trigger">Trigger</label>
+              <textarea id="trigger" placeholder="What caused the feeling?"></textarea>
+            </div>
+            <div class="field">
+              <label for="thoughts">Thoughts</label>
+              <textarea id="thoughts" placeholder="Write it raw. No judgment."></textarea>
+            </div>
+
+            <div class="formActions">
+              <button class="btn primary" type="submit">Save entry</button>
+              <button class="btn" type="button" id="resetBtn">Reset</button>
+            </div>
+            <p class="hint">Data stores locally in your browser. Export for backup.</p>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Log">
+        <div class="panelHead">
+          <div>
+            <h3>Your Log</h3>
+            <p class="sub">Newest entries appear first.</p>
+          </div>
+        </div>
+        <div class="panelBody">
+          <div class="entries" id="entries"></div>
+          <div class="empty" id="emptyState" hidden>No entries yet. Save your first one.</div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="wrap">
+      <div style="border-top:1px solid var(--stroke); padding-top:12px;">
+        Built as a lightweight, offline-friendly journal.
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function(){
+      const STORAGE_KEY = "fx_emotion_journal_entries_v1";
+      const $ = (sel, root=document) => root.querySelector(sel);
+      const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+      const form = $("#journalForm");
+      const entriesEl = $("#entries");
+      const emptyState = $("#emptyState");
+      const entryCount = $("#entryCount");
+
+      const datetime = $("#datetime");
+      const pair = $("#pair");
+      const intensity = $("#intensity");
+      const intensityVal = $("#intensityVal");
+      const action = $("#action");
+      const trigger = $("#trigger");
+      const thoughts = $("#thoughts");
+      const exportBtn = $("#exportBtn");
+      const resetBtn = $("#resetBtn");
+
+      function nowLocalInputValue(){
+        const d = new Date();
+        const pad = n => String(n).padStart(2,"0");
+        return \`\${d.getFullYear()}-\${pad(d.getMonth()+1)}-\${pad(d.getDate())}T\${pad(d.getHours())}:\${pad(d.getMinutes())}\`;
+      }
+      function parseLocalInputToISO(localVal){ return new Date(localVal).toISOString(); }
+      function normalizePair(s){ return (s||"").trim().toUpperCase().replace(/\\s+/g,""); }
+
+      function getSelectedEmotions(){
+        return $$("#emotionTags .tag.is-on").map(t => t.textContent.trim());
+      }
+      $("#emotionTags").addEventListener("click", (ev) => {
+        const tag = ev.target.closest(".tag");
+        if(!tag) return;
+        tag.classList.toggle("is-on");
+      });
+
+      intensity.addEventListener("input", () => intensityVal.textContent = intensity.value);
+
+      function loadEntries(){
+        try{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }catch(e){ return []; }
+      }
+      function saveEntries(arr){
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+        entryCount.textContent = String(arr.length);
+      }
+      function formatWhen(iso){
+        const d = new Date(iso);
+        return d.toLocaleString(undefined, {year:'numeric', month:'short', day:'2-digit', hour:'2-digit', minute:'2-digit'});
+      }
+      function escapeHTML(str){
+        return (str||"").replace(/[&<>\"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;","'":"&#039;" }[m]));
+      }
+
+      function render(){
+        const all = loadEntries().sort((a,b)=> new Date(b.whenISO) - new Date(a.whenISO));
+        entriesEl.innerHTML = "";
+        emptyState.hidden = all.length !== 0;
+        all.forEach(e => {
+          const el = document.createElement("article");
+          el.style.border = "1px solid var(--stroke)";
+          el.style.borderRadius = "16px";
+          el.style.padding = "12px";
+          el.style.background = "rgba(255,255,255,.04)";
+          el.innerHTML = \`
+            <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+              <strong style="font-family:Fraunces,serif; letter-spacing:-.02em; font-size:1.1rem;">\${escapeHTML(e.pair)}</strong>
+              <span style="color:var(--dim); font-size:.92rem;">\${escapeHTML(formatWhen(e.whenISO))}</span>
+            </div>
+            <div style="margin-top:8px; color:var(--muted); font-size:.95rem; line-height:1.5; white-space:pre-wrap;">
+              <div><strong style="color:var(--ink)">Emotions:</strong> \${escapeHTML((e.emotions||[]).join(", ") || "—")}</div>
+              <div><strong style="color:var(--ink)">Intensity:</strong> \${escapeHTML(String(e.intensity))}/10</div>
+              <div><strong style="color:var(--ink)">Action:</strong> \${escapeHTML(e.action || "—")}</div>
+              <div style="margin-top:6px;"><strong style="color:var(--ink)">Trigger:</strong> \${escapeHTML(e.trigger || "—")}</div>
+              <div style="margin-top:6px;"><strong style="color:var(--ink)">Thoughts:</strong> \${escapeHTML(e.thoughts || "—")}</div>
+            </div>
+          \`;
+          entriesEl.appendChild(el);
+        });
+        entryCount.textContent = String(all.length);
+      }
+
+      if(!datetime.value) datetime.value = nowLocalInputValue();
+      render();
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const localDT = datetime.value;
+        const p = normalizePair(pair.value);
+        if(!localDT || !p) return;
+
+        const entry = {
+          id: Math.random().toString(16).slice(2) + "-" + Date.now().toString(16),
+          whenISO: parseLocalInputToISO(localDT),
+          pair: p,
+          emotions: getSelectedEmotions(),
+          intensity: Number(intensity.value),
+          action: action.value,
+          trigger: trigger.value.trim(),
+          thoughts: thoughts.value.trim()
+        };
+
+        const all = loadEntries();
+        all.push(entry);
+        saveEntries(all);
+
+        form.reset();
+        $$("#emotionTags .tag").forEach(t => t.classList.remove("is-on"));
+        intensity.value = "5"; intensityVal.textContent = "5";
+        datetime.value = nowLocalInputValue();
+        render();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        form.reset();
+        $$("#emotionTags .tag").forEach(t => t.classList.remove("is-on"));
+        intensity.value = "5"; intensityVal.textContent = "5";
+        datetime.value = nowLocalInputValue();
+      });
+
+      exportBtn.addEventListener("click", () => {
+        const all = loadEntries();
+        const payload = { exportedAt: new Date().toISOString(), entries: all };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = \`fx-emotion-journal_\${new Date().toISOString().slice(0,10)}.json\`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</body>
+</html>`;
+
+    $("#loadDemo").addEventListener("click", () => {
+      $("#htmlInput").value = JOURNAL_HTML;
+      $("#htmlInput").focus();
+      $("#htmlInput").setSelectionRange(0, 0);
+    });
+
+    $("#downloadZip").addEventListener("click", () => {
+      const html = $("#htmlInput").value.trim();
+      if(!html){
+        alert("Paste the HTML (or click 'Load journal HTML') first.");
+        return;
+      }
+      const bytes = new TextEncoder().encode(html);
+      const zip = makeZipSingleFile("index.html", bytes);
+      downloadBytes(zip, "fx-emotion-journal.zip", "application/zip");
+    });
+  </script>
+</body>
+</html>
